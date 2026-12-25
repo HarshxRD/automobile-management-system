@@ -4,6 +4,8 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.AttributeOverride;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -33,6 +35,7 @@ import lombok.ToString;
 
 public class User extends BaseEntity {
 	
+	@JsonIgnore
 	@OneToMany(mappedBy = "user")
 	private List<Vehicle> vehicles = new ArrayList<>();
 
@@ -47,6 +50,7 @@ public class User extends BaseEntity {
     @Column(nullable = false, unique = true, length = 100)
     private String email;
 
+    @JsonIgnore
     @NonNull
     @NotBlank
     @Size(min = 6)
